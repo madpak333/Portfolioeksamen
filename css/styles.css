@@ -1,0 +1,202 @@
+/* Globale designvariabler. 1 rem svarer til 10 px på Figmas 1920 px brede flader. */
+:root {
+    --primaer: #c7e9e9;
+    --sekundaer: #57b0b8;
+    --baggrund: #262626;
+    --panel: #1e1e1e;
+    --lys: #fff;
+    --sort: #000;
+    --tekst: OCR, "Courier New", monospace;
+    --titel: Orbitron, sans-serif;
+    --radius: 6rem;
+    --afstand: 5rem;
+    font-size: min(0.520833333vw, 10px);
+}
+
+/* Typografi – brug den installerede original, når den findes. */
+@font-face {
+    font-family: OCR;
+    src: local("OCR A Extended"), local("OCRAExtended");
+}
+@font-face {
+    font-family: Orbitron;
+    src: url("../fonts/orbitron.ttf");
+    font-weight: 700;
+}
+@font-face {
+    font-family: Inter;
+    src: url("../fonts/inter.ttf");
+    font-weight: 700;
+}
+body {
+    max-width: 192rem;
+    margin: auto;
+    background: var(--baggrund);
+    color: var(--primaer);
+    font: 4rem/1.025 var(--tekst);
+}
+p, h1, h2, address { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Navigation */
+.navbar {
+    margin-left: 19.4rem;
+    color: var(--lys);
+    font-size: 3.6rem;
+}
+.navbar > :first-child { width: 29rem; }
+.navbar > :nth-child(2) { width: 30.4rem; }
+.navbar img { width: 34.5rem; height: 13.3rem; object-fit: cover; }
+
+/* Forside */
+.forside { padding: 12.2rem 0 9.7rem; }
+.trekanter { margin: 0 0 .6rem 40.256rem; gap: 0; }
+.trekanter img { width: 7.188rem; margin-right: -2.988rem; }
+.trekanter img:nth-child(even) { transform: rotate(180deg) translateY(.1rem); }
+.titel {
+    width: 131.4rem;
+    padding: .6rem 1rem;
+    border-radius: var(--radius);
+    background: var(--primaer);
+}
+.titel h1 {
+    background: var(--sort);
+    border-radius: var(--radius);
+    padding-top: 10.9rem;
+    min-height: 59.7rem;
+    font: 700 15rem/1.25 var(--titel);
+}
+.forside p { margin: 12.7rem auto 0; width: 82.5%; }
+.forside h2 {
+    margin: 12.7rem auto 0;
+    width: 126rem;
+    font: 9.6rem/1.025 var(--tekst);
+    min-height: 42rem;
+}
+.galleri { width: 159.9rem; align-items: flex-start; position: relative; left: .35rem; }
+.ramme {
+    position: relative;
+    width: 46.4rem;
+    aspect-ratio: 464 / 766;
+    background: var(--primaer);
+    border-radius: var(--radius);
+    container-type: inline-size;
+}
+.ramme:first-child { margin-top: .7rem; }
+.ramme:nth-child(2) { left: -.15rem; }
+.ramme::before, .beskaering {
+    content: "";
+    position: absolute;
+    inset: .914% 1.72% .914% 1.51%;
+    border-radius: 12.93cqw;
+    background: var(--sort);
+    overflow: hidden;
+}
+.ramme:first-child .beskaering { left: 2.586%; right: 2.8%; }
+.beskaering img {
+    position: absolute;
+    width: 152.26%;
+    height: 102.28%;
+    left: -25.91%;
+    top: -1.18%;
+}
+.ramme:last-child img { width: 140.58%; height: 109.17%; left: -20.14%; top: -7.38%; }
+.ramme span {
+    position: absolute;
+    top: 47%;
+    left: 20.69%;
+    transform: translateX(-50%);
+    font: 700 8.62cqw/1.2 Inter, sans-serif;
+    color: var(--sort);
+}
+.ramme svg { position: relative; display: block; width: 100%; fill: currentColor; }
+.ramme text {
+    font: 700 48px var(--titel);
+    letter-spacing: 14.4px;
+    fill: var(--sekundaer);
+    opacity: .5;
+    text-anchor: middle;
+}
+
+/* Profil – projekterne ligger delvist over tekstpanelet i Figma */
+.profil { margin: 15.8rem 0 8.5rem 14.2rem; align-items: flex-start; }
+.kompetencer {
+    position: relative;
+    width: 90.2rem;
+    min-height: 130.9rem;
+    padding: 3.1rem 2.9rem 3.2rem 2rem;
+    background: var(--panel);
+    font: 3.6rem/5rem var(--tekst);
+}
+.kompetencer p { max-width: 80rem; }
+.kompetencer p + p { margin-top: var(--afstand); }
+.kompetencer::before {
+    content: "";
+    position: absolute;
+    top: 4.3rem;
+    right: 100%;
+    width: 4rem;
+    height: 12.7rem;
+    background: currentColor;
+    box-shadow: 0 19.8rem, 0 39.6rem;
+}
+.projekter { position: relative; width: 98.3rem; margin: 3.1rem 0 0 -27rem; }
+.projekter img { object-fit: cover; }
+.projekter > img { display: block; width: 62.5rem; height: 45.9rem; margin: 0 0 2.5rem 19.6rem; }
+.projekter div { gap: 2rem; }
+.projekter div img:first-child { width: 49.9rem; height: 70.1rem; }
+.projekter div img:last-child { width: 46.4rem; height: 85.1rem; }
+
+/* Info */
+.info { width: 159.6rem; gap: 1.8rem; padding: var(--afstand) 0 22.9rem; }
+.portraet { width: 46.5rem; height: 70.9rem; object-fit: cover; border-radius: 4rem; }
+.om { flex: 1; min-width: 0; }
+.om p {
+    padding: 3.4rem 5.2rem 3.4rem 4.1rem;
+    min-height: 40.6rem;
+    background: var(--primaer);
+    color: var(--sort);
+    border-radius: var(--radius);
+    font: 3.2rem/6rem var(--tekst);
+}
+address {
+    margin-left: 5.7rem;
+    width: 100.4rem;
+    padding: 2.1rem 2rem 2.2rem;
+    gap: 2.1rem;
+    background: #57b0b880;
+    color: var(--lys);
+    align-items: flex-start;
+}
+
+/* Tablet og mobil har ingen særskilt reference. Bevar læsbar tekst
+   og placér billeder efter teksten, når kolonnerne bliver for smalle. */
+@media (max-width: 991.98px) {
+    .profil, .info { width: 90%; margin-inline: auto; gap: 24px; }
+    .kompetencer, .projekter { width: 100%; margin: 0; }
+    .kompetencer p { max-width: none; }
+    .kompetencer, .om p { min-height: auto; padding: 20px; font: 18px/1.5 var(--tekst); }
+    .projekter > img { width: 100%; height: auto; margin: 0 0 20px; }
+    .projekter div { justify-content: space-between; }
+    .projekter div img:nth-child(n) { width: 49%; height: auto; }
+    .portraet { width: 32%; height: auto; aspect-ratio: 465/709; align-self: flex-start; }
+    address { width: 92%; margin: auto; padding: 14px; font-size: min(4.3vw, 22px); overflow-wrap: anywhere; }
+}
+@media (max-width: 767.98px) {
+    .portraet { width: min(80%, 340px); margin-inline: auto; }
+    .om { flex: 0 0 100%; }
+    .navbar { margin: 10px 5%; font-size: clamp(16px, 4vw, 24px); }
+    .navbar > :first-child { width: 23%; }
+    .navbar > :nth-child(2) { width: 33%; }
+    .navbar img { width: 39vw; height: auto; aspect-ratio: 345/133; }
+    .titel, .forside h2 { width: 90%; }
+    .trekanter { margin-left: 15%; }
+    .titel h1 { font-size: 10vw; padding: 6vw 0; }
+    .forside p { font-size: clamp(16px, 3.6vw, 22px); line-height: 1.4; }
+    .forside h2 { font-size: 6vw; }
+    .galleri { width: min(80%, 400px); gap: 24px; left: 0; }
+    .ramme { width: 100%; border-radius: 12.93% / 7.83%; }
+    .projekter div { flex-direction: column; gap: 20px; }
+    .projekter div img:nth-child(n) { width: 100%; }
+}
