@@ -47,6 +47,19 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 .navbar > :first-child { width: 29rem; }
 .navbar > :nth-child(2) { width: 30.4rem; }
+.social-links {
+    display: flex;
+    gap: clamp(6px, 2rem, 20px);
+    margin: 0 19.4rem 0 auto;
+}
+.social-links a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+.navbar > :nth-child(-n+2):hover,
+.social-links a:hover { color: var(--sekundaer); }
+.social-links svg { width: clamp(24px, 3.6rem, 36px); aspect-ratio: 1; }
+
+@media (max-width: 991.98px) {
+    .social-links { flex-basis: 100%; justify-content: center; margin: 0; }
+}
 .navbar img { width: 34.5rem; height: 13.3rem; object-fit: cover; }
 
 /* Forside */
